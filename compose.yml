@@ -1,0 +1,6 @@
+services:
+  blackjack_app:
+    build: .
+    container_name: blackjack_app
+    ports:
+      - "8000:8000"

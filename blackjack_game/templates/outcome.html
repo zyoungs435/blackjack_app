@@ -1,0 +1,37 @@
+<html>
+    <head><title>Outcome</title></head>
+    <body>
+        <form action="{% url 'logout' %}" method="post">
+  {% csrf_token %}
+  <button type="submit">Log Out</button>
+  </form>
+        <h1>You {{gamestate}}</h1>
+        <h1>
+        Dealer Hand
+    </h1>
+    <ul>
+        {% for card in dealerhand %}
+        <li>
+            {{card.name}} of {{card.suit}}
+        </li>
+        {% endfor %}
+    </ul>
+    <h4>Value {{dealertotal}}</h4>
+    <h1>Player Hand</h1>
+    <ul>
+        {% for card in playerhand %}
+        <li>
+            {{card.name}} of {{card.suit}}
+        </li>
+        {% endfor %}
+    </ul>
+    <h4>Value {{playertotal}}</h4>
+    <h4>Bet on Table {{pot}}</h4>
+    <h4>Player Purse {{purse}}</h4>
+    <h4>Game State {{gamestate}}</h4>
+        <a href="{% url 'bets' %}">Play Again?</a>
+        
+        </form></Form>
+    </body>
+
+</html>

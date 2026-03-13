@@ -1,0 +1,43 @@
+    <!DOCTYPE html>
+<html>
+<head><title>BlackJack</title></head>
+<body>
+    <h2>LOGOUT WILL FORFIET YOUR BET!</h2>
+    <form action="{% url 'logout' %}" method="post">
+  {% csrf_token %}
+  <button type="submit">Log Out</button>
+    </form>
+    <h1>
+        Dealer Hand
+        <h6>Dealer only displays one card until Player stands</h6>
+    </h1>
+    <ul>
+        {% for card in dealerhand %}
+        <li>
+            {{card.name}} of {{card.suit}}
+        </li>
+        {% endfor %}
+    </ul>
+    <h4>Dealer Hand Value {{dealertotal}}</h4>
+    <h1>Player Hand</h1>
+    <ul>
+        {% for card in playerhand %}
+        <li>
+            {{card.name}} of {{card.suit}}
+        </li>
+        {% endfor %}
+    </ul>
+    <h4>Player Hand Value {{playertotal}}</h4>
+    <h4>Game State {{gamestate}}</h4>
+    <h4>Bet on Table {{pot}}</h4>
+    <h4>Player Purse {{purse}}</h4>
+    <h4>GamePlay Options</h4>
+    <ul>
+        <form action="{% url 'blackjack' %}" method="POST" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" name="action" value="hit">Hit</button>
+            <button type="submit" name="action" value="stay">Stand</button>
+        </form>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+    <head><title>Bets</title></head>
+        <form action="{% url 'logout' %}" method="post">
+  {% csrf_token %}
+  <button type="submit">Log Out</button>
+    </form>
+    <h1>Player Purse {{purse}}</h1>
+    <h2>{{message}}</h2>
+    <form action="{% url 'bets' %}" method="POST" value="bet">
+        {% csrf_token %}
+        <input type="number" min=0.00 name="bet" placeholder=0.00>
+        <button name = "submit" type="submit">Place Bet!</button>
+    </form>
+</html>
